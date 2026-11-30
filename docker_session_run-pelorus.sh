@@ -23,7 +23,7 @@
 #
 # Environment variables:
 #   CONFIG_FILE         - Pelorus config (Ratslang .rl) on the host
-#                         (default: overlay/config/pelorus_bunker.rl, built into the image)
+#                         (default: overlay/config/pelorus_canonical.rl, built into the image)
 #   VIS                 - 1 = Rerun viewer (default: 1; auto-off without DISPLAY)
 #   LIBGL_SW            - 1 = viewer always rendered on the CPU
 #                         (default: 0 = the GPU when one is found, see below)
@@ -37,7 +37,7 @@ RESULTS_NAME='pelorus-results'
 
 DATASET_CONTAINER_DIR='/pelorus_ws/dataset'
 OUTPUT_CONTAINER='/output'
-DEFAULT_CONFIG_CONTAINER='/pelorus_ws/config/pelorus_bunker.rl'
+DEFAULT_CONFIG_CONTAINER='/pelorus_ws/config/pelorus_canonical.rl'
 CONFIG_MOUNT_CONTAINER='/pelorus_ws/config/custom.rl'
 
 CONFIG_FILE="${CONFIG_FILE:-}"
@@ -52,12 +52,12 @@ usage() {
   echo "  $0 <reg-1.bag | ros2_bag_dir> <output_dir>"
   echo
   echo "  reg-1.bag    : raw ROS 1 bag with /livox/lidar (Livox CustomMsg) and /livox/imu"
-  echo "  ros2_bag_dir : ROS 2 bag directory with /livox/pointcloud and /livox/imu (e.g. reg-1-ros2)"
+  echo "  ros2_bag_dir : ROS 2 bag directory with the config's cloud and IMU topics (canonical: /lidar/pointcloud, /lidar/imu)"
   echo
   echo "If no arguments are provided, a GUI file selector will be used."
   echo
   echo "Environment variables:"
-  echo "  CONFIG_FILE - Pelorus config (.rl) on the host   (default: the Bunker config in the image)"
+  echo "  CONFIG_FILE - Pelorus config (.rl) on the host   (default: the canonical config in the image)"
   echo "  VIS         - 1/0, Rerun live viewer             (default: 1)"
   echo "  LIBGL_SW    - 1 = viewer always on the CPU       (default: 0 = GPU if found)"
   echo "  POINT_SKIP  - converter keeps every Nth point    (default: 1)"
@@ -96,7 +96,7 @@ fi
 
 CONFIG_MOUNT=()
 CONFIG_CONTAINER="$DEFAULT_CONFIG_CONTAINER"
-CONFIG_DESC="pelorus_bunker.rl (in the image)"
+CONFIG_DESC="pelorus_canonical.rl (in the image)"
 if [[ -n "$CONFIG_FILE" ]]; then
   if [[ ! -f "$CONFIG_FILE" ]]; then
     echo "Error: CONFIG_FILE does not exist: $CONFIG_FILE"
